@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -63,9 +64,10 @@ fun UserScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     LaunchedEffect(key1 = createUserUiState.userResponseDto) {
         if (createUserUiState.userResponseDto != null) {
+            showDialog = false
+            userListViewModel.fetchUsers()
             Toast.makeText(context, "User created successfully", Toast.LENGTH_SHORT).show()
             createUserViewModel.resetCreateUserUiState()
-            showDialog = false
         }
     }
     LaunchedEffect(key1 = createUserUiState.error) {
@@ -118,7 +120,12 @@ fun UserScreen(modifier: Modifier = Modifier) {
                         ) {
                             Column {
                                 Text(user.username)
-                                Text("${user.profile.firstName} ${user.profile.lastName} \n${user.profile.bio}")
+                                Text(
+                                    """
+                                        ${user.profile.firstName} ${user.profile.lastName} 
+                                        ${user.profile.bio}
+                                    """.trimIndent()
+                                )
                             }
                         }
                         Spacer(modifier = Modifier.height(8.dp))
@@ -157,7 +164,8 @@ fun UserScreen(modifier: Modifier = Modifier) {
                             onValueChange = { password = it },
                             label = { Text("Password") },
                             modifier = Modifier.fillMaxWidth(),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+//                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            visualTransformation = PasswordVisualTransformation()
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         OutlinedTextField(

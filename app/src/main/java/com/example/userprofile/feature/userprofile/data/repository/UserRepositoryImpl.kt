@@ -4,7 +4,7 @@ import android.util.Log
 import com.example.userprofile.feature.userprofile.data.remote.api.UserApiService
 import com.example.userprofile.feature.userprofile.data.remote.dto.request.UserRequestDto
 import com.example.userprofile.feature.userprofile.data.remote.dto.response.UserResponseDto
-import com.example.userprofile.feature.userprofile.repository.UserRepository
+import com.example.userprofile.feature.userprofile.domain.repository.UserRepository
 
 class UserRepositoryImpl(val userApiService: UserApiService) : UserRepository {
     override suspend fun createUser(userRequestDto: UserRequestDto): UserResponseDto {

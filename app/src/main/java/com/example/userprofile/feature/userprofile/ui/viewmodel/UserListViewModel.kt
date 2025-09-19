@@ -2,7 +2,7 @@ package com.example.userprofile.feature.userprofile.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.userprofile.feature.userprofile.repository.UserRepository
+import com.example.userprofile.feature.userprofile.domain.repository.UserRepository
 import com.example.userprofile.feature.userprofile.ui.state.UserListUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

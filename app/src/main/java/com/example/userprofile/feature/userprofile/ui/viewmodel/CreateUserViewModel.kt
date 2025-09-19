@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.userprofile.feature.userprofile.data.remote.dto.request.ProfileRequestDto
 import com.example.userprofile.feature.userprofile.data.remote.dto.request.UserRequestDto
-import com.example.userprofile.feature.userprofile.repository.UserRepository
+import com.example.userprofile.feature.userprofile.domain.repository.UserRepository
 import com.example.userprofile.feature.userprofile.ui.state.CreateUserUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
